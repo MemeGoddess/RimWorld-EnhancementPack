@@ -84,6 +84,9 @@ namespace TD_Enhancement_Pack.Overlays
 
 	  public void Deregister(int index)
 	  {
+		  if (_shownCells == null && _checkedCells == null && _cache == null)
+			  return;
+
 		  var numCells = Find.CurrentMap.cellIndices.NumGridCells;
 		  _shownCells ??= new bool[numCells];
 		  _checkedCells ??= new bool[numCells];
